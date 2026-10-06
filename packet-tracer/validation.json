@@ -1,0 +1,129 @@
+{
+  "original_sha256": "6a8bdeffc7a9f9d8e8085bc8556c02537027d30c945d8de7eee2cced0b3e00b5",
+  "activity_sha256": "d234e3489af22db7c7a78ff2497f61e5bd77f7451c5fe6d565b26f64f3ecd8c1",
+  "packet_tracer_file_version": "6.1.1.0001",
+  "student_devices": 11,
+  "student_cables_before": 0,
+  "student_cables_after": 8,
+  "connections_match_exercise": true,
+  "duplicate_ports": false,
+  "original_activity_size_prefix_verified": true,
+  "authenticated_decrypt_encrypt_roundtrip": "passed",
+  "assessment_and_initial_and_reference_networks": "unchanged",
+  "native_packet_tracer_open": "not run; Packet Tracer not installed",
+  "ping_http_console_runtime_checks": "not run; require Packet Tracer",
+  "connections": [
+    {
+      "endpoints": [
+        [
+          "Cable Modem",
+          "Port 0"
+        ],
+        [
+          "Cloud",
+          "Coaxial7"
+        ]
+      ],
+      "medium": "eCoaxial",
+      "cable_type": null
+    },
+    {
+      "endpoints": [
+        [
+          "Router0",
+          "FastEthernet0/1"
+        ],
+        [
+          "netacad.pka",
+          "FastEthernet0"
+        ]
+      ],
+      "medium": "eCopper",
+      "cable_type": "eCrossOver"
+    },
+    {
+      "endpoints": [
+        [
+          "Cable Modem",
+          "Port 1"
+        ],
+        [
+          "Wireless Router",
+          "Internet"
+        ]
+      ],
+      "medium": "eCopper",
+      "cable_type": "eStraightThrough"
+    },
+    {
+      "endpoints": [
+        [
+          "Router0",
+          "FastEthernet0/0"
+        ],
+        [
+          "Cloud",
+          "Ethernet6"
+        ]
+      ],
+      "medium": "eCopper",
+      "cable_type": "eStraightThrough"
+    },
+    {
+      "endpoints": [
+        [
+          "Configuration Terminal",
+          "RS 232"
+        ],
+        [
+          "Router0",
+          "Console"
+        ]
+      ],
+      "medium": "eCopper",
+      "cable_type": "eRollOver"
+    },
+    {
+      "endpoints": [
+        [
+          "Router0",
+          "Serial0/0/0"
+        ],
+        [
+          "Router1",
+          "Serial0/0"
+        ]
+      ],
+      "medium": "eSerial",
+      "cable_type": null
+    },
+    {
+      "endpoints": [
+        [
+          "Router1",
+          "FastEthernet1/0"
+        ],
+        [
+          "Switch",
+          "FastEthernet0/1"
+        ]
+      ],
+      "medium": "eFiber",
+      "cable_type": null
+    },
+    {
+      "endpoints": [
+        [
+          "Family PC",
+          "FastEthernet0"
+        ],
+        [
+          "Wireless Router",
+          "Ethernet 1"
+        ]
+      ],
+      "medium": "eCopper",
+      "cable_type": "eStraightThrough"
+    }
+  ]
+}
