@@ -1,0 +1,805 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 949eac0f..6c24cada 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+ cmake_minimum_required(VERSION 3.20)
+-project(AniSaturn VERSION 1.0.0 LANGUAGES OBJCXX)
++project(AniSaturn VERSION 1.0.0 LANGUAGES OBJCXX Swift)
+ 
+ set(CMAKE_SYSTEM_NAME iOS)
+@@ -27,8 +27,8 @@ add_subdirectory(${LIB_SRC}/libanixart)
+ target_link_libraries(anixart netsess)
+ 
+-add_definitions(
+-    -DBOOST_HANA_CONFIG_ENABLE_STRING_UDL=0
+-    -DBOOST_MPL_CFG_NO_PREPROCESSED_HEADERS
+-    -DBOOST_VARIANT_USE_RELAXED_GET
++add_compile_options(
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-DBOOST_HANA_CONFIG_ENABLE_STRING_UDL=0>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-DBOOST_MPL_CFG_NO_PREPROCESSED_HEADERS>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-DBOOST_VARIANT_USE_RELAXED_GET>"
+ )
+ 
+@@ -64,5 +64,6 @@ list(APPEND INCLUDE_DIRS ${CURL_TEMP_DIR})
+ list(APPEND INCLUDE_DIRS "${LIB_DIR}/include")
+ 
+-add_executable(${PROJECT_NAME} MACOSX_BUNDLE ${SOURCES} ${HEADERS})
++set(CMAKE_Swift_LANGUAGE_VERSION 5)
++add_executable(${PROJECT_NAME} MACOSX_BUNDLE src/Common/CategoryRail.swift ${SOURCES} ${HEADERS})
+ 
+ set_target_properties(${PROJECT_NAME} PROPERTIES
+@@ -85,16 +86,16 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${INCLUDE_DIRS})
+ 
+ target_compile_options(${PROJECT_NAME} PRIVATE
+-    -fobjc-arc
+-    -Wall
+-    -frtti
+-    -fexceptions 
+-    -fno-objc-arc-exceptions
+-    -Wno-unknown-pragmas
+-    -Wno-explicit-specialization-storage-class
+-    -Wno-deprecated-builtins
+-    -Wno-deprecated-declarations
+-    -Wno-unused-function
+-    -Wno-unused-variable
+-    -Wno-unused-private-field
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wall>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-frtti>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-fexceptions>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-fno-objc-arc-exceptions>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wno-unknown-pragmas>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wno-explicit-specialization-storage-class>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wno-deprecated-builtins>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wno-deprecated-declarations>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wno-unused-function>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wno-unused-variable>"
++    "$<$<COMPILE_LANGUAGE:OBJCXX>:-Wno-unused-private-field>"
+ )
+ 
+diff --git a/lang/en.lproj/Localizable.strings b/lang/en.lproj/Localizable.strings
+index 9fe1c2dd..446bd07a 100644
+--- a/lang/en.lproj/Localizable.strings
++++ b/lang/en.lproj/Localizable.strings
+@@ -362,2 +362,4 @@
+ "app.common.named_section.show_all" = "Show all";
+ "app.common.load_empty" = "Nothing found :C";
++
++"ax.unofficial" = "Unofficial Anixart client";
+diff --git a/lang/ru.lproj/Localizable.strings b/lang/ru.lproj/Localizable.strings
+index cd7d7a2e..59fd8fec 100644
+--- a/lang/ru.lproj/Localizable.strings
++++ b/lang/ru.lproj/Localizable.strings
+@@ -362,2 +362,4 @@
+ "app.common.named_section.show_all" = "Показать все";
+ "app.common.load_empty" = "Ничего не найдено :C";
++
++"ax.unofficial" = "Неофициальный клиент Anixart";
+diff --git a/res/Info.plist b/res/Info.plist
+index 9717323f..720b4725 100644
+--- a/res/Info.plist
++++ b/res/Info.plist
+@@ -3,4 +3,6 @@
+ <plist version="1.0">
+ <dict>
++	<key>CFBundleDisplayName</key>
++	<string>Anixart X</string>
+ 	<key>CFBundleExecutable</key>
+ 	<string>AniSaturn</string>
+diff --git a/src/Auth/AuthViewController.mm b/src/Auth/AuthViewController.mm
+index 9a99743c..d3cbde3e 100644
+--- a/src/Auth/AuthViewController.mm
++++ b/src/Auth/AuthViewController.mm
+@@ -60,7 +60,7 @@
+     _login_field.returnKeyType = UIReturnKeyDone;
+     _login_field.clearButtonMode = UITextFieldViewModeWhileEditing;
+-    _login_field.textAlignment = NSTextAlignmentCenter;
++    _login_field.textAlignment = NSTextAlignmentNatural;
+     _login_field.borderStyle = UITextBorderStyleNone;
+-    _login_field.layer.cornerRadius = 8.0;
++    _login_field.layer.cornerRadius = 16;
+     _login_field.layer.borderWidth = 0.8;
+     [_login_field setDelegate:self];
+@@ -73,7 +73,7 @@
+     _password_field.returnKeyType = UIReturnKeyDone;
+     _password_field.clearButtonMode = UITextFieldViewModeWhileEditing;
+-    _password_field.textAlignment = NSTextAlignmentCenter;
++    _password_field.textAlignment = NSTextAlignmentNatural;
+     _password_field.borderStyle = UITextBorderStyleNone;
+-    _password_field.layer.cornerRadius = 8.0;
++    _password_field.layer.cornerRadius = 16;
+     _password_field.layer.borderWidth = 0.8;
+     [_password_field setSecureTextEntry:YES];
+@@ -82,5 +82,5 @@
+     _login_button = [UIButton new];
+     [_login_button setTitle:NSLocalizedString(@"app.auth.login.confirm", "") forState:UIControlStateNormal];
+-    _login_button.layer.cornerRadius = 8.0;
++    _login_button.layer.cornerRadius = 26;
+     [_login_button addTarget:self action:@selector(loginButtonTapped:) forControlEvents:UIControlEventTouchUpInside];
+     
+@@ -95,45 +95,69 @@
+     [_signup_button addTarget:self action:@selector(signUpButtonTapped:) forControlEvents:UIControlEventTouchUpInside];
+     
+-    [self.view addSubview:_login_view];
+-    [self.view addSubview:_password_view];
+-    [self.view addSubview:_login_button];
++    self.view.tintColor = [AppColorProvider primaryColor];
++    _login_field.textContentType = UITextContentTypeUsername;
++    _password_field.textContentType = UITextContentTypePassword;
++    _login_field.returnKeyType = UIReturnKeyNext;
++    for (UITextField *field in @[_login_field, _password_field]) {
++        field.leftView = [[UIView alloc] initWithFrame:CGRectMake(0,0,16,1)];
++        field.leftViewMode = UITextFieldViewModeAlways;
++        field.layer.cornerCurve = kCACornerCurveContinuous;
++        field.layer.borderColor = UIColor.clearColor.CGColor;
++        field.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
++    }
++    UILabel *name = [UILabel new];
++    name.text = @"Anixart X";
++    name.font = [UIFont systemFontOfSize:36 weight:UIFontWeightSemibold];
++    name.accessibilityTraits = UIAccessibilityTraitHeader;
++    UILabel *caption = [UILabel new];
++    caption.text = NSLocalizedString(@"ax.unofficial", @"");
++    caption.numberOfLines = 0;
++    caption.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
++    caption.textColor = UIColor.secondaryLabelColor;
++    _login_button.titleLabel.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
++    _forgot_button.titleLabel.font = [UIFont systemFontOfSize:15];
++    _signup_button.titleLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightMedium];
+     [_login_button addSubview:_login_indicator];
+-    [self.view addSubview:_forgot_button];
+-    [self.view addSubview:_signup_button];
+-    
+-    _login_view.translatesAutoresizingMaskIntoConstraints = NO;
+-    _password_view.translatesAutoresizingMaskIntoConstraints = NO;
+-    _login_button.translatesAutoresizingMaskIntoConstraints = NO;
+     _login_indicator.translatesAutoresizingMaskIntoConstraints = NO;
+-    _forgot_button.translatesAutoresizingMaskIntoConstraints = NO;
+-    _signup_button.translatesAutoresizingMaskIntoConstraints = NO;
++    UIScrollView *scroll = [UIScrollView new];
++    scroll.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
++    scroll.translatesAutoresizingMaskIntoConstraints = NO;
++    [self.view addSubview:scroll];
++    UIStackView *form = [[UIStackView alloc] initWithArrangedSubviews:@[
++        name, caption, _login_view, _password_view, _login_button, _forgot_button, _signup_button
++    ]];
++    form.axis = UILayoutConstraintAxisVertical;
++    [form setCustomSpacing:4 afterView:name];
++    [form setCustomSpacing:28 afterView:caption];
++    [form setCustomSpacing:8 afterView:_login_button];
++    form.translatesAutoresizingMaskIntoConstraints = NO;
++    [scroll addSubview:form];
++    UILayoutGuide *safe = self.view.safeAreaLayoutGuide;
++    UILayoutGuide *frame = scroll.frameLayoutGuide;
++    UILayoutGuide *content = scroll.contentLayoutGuide;
++    NSLayoutConstraint *width = [form.widthAnchor constraintEqualToAnchor:frame.widthAnchor constant:-48];
++    width.priority = 999;
++    NSLayoutConstraint *center = [form.centerYAnchor constraintEqualToAnchor:frame.centerYAnchor];
++    center.priority = 749;
++    NSLayoutConstraint *end = [scroll.bottomAnchor constraintEqualToAnchor:safe.bottomAnchor];
++    if (@available(iOS 15.0, *)) {
++        end = [scroll.bottomAnchor constraintEqualToAnchor:self.view.keyboardLayoutGuide.topAnchor];
++    }
+     [NSLayoutConstraint activateConstraints:@[
+-        [_login_view.widthAnchor constraintEqualToAnchor:self.view.widthAnchor constant:-20],
+-        [_login_view.heightAnchor constraintEqualToConstant:80.0],
+-        [NSLayoutConstraint constraintWithItem:_login_view attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.view attribute:NSLayoutAttributeBottom multiplier:0.38 constant:0],
+-        [_login_view.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:10.0],
+-        
+-        [_password_view.widthAnchor constraintEqualToAnchor:self.view.widthAnchor constant:-20.0],
+-        [_password_view.heightAnchor constraintEqualToConstant:80.0],
+-        [_password_view.topAnchor constraintEqualToAnchor:_login_view.bottomAnchor constant:5.0],
+-        [_password_view.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:10.0],
+-        
+-        [_login_button.widthAnchor constraintEqualToAnchor:self.view.widthAnchor multiplier:0.45],
+-        [_login_button.heightAnchor constraintEqualToConstant:50],
+-        [_login_button.topAnchor constraintEqualToAnchor:_password_view.bottomAnchor constant:15.0],
+-        [_login_button.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-10.0],
+-        
+-        [NSLayoutConstraint constraintWithItem: _login_indicator attribute: NSLayoutAttributeCenterY relatedBy: NSLayoutRelationEqual toItem: _login_button attribute: NSLayoutAttributeBottom multiplier: 0.5 constant: 0],
+-        [_login_indicator.leadingAnchor constraintEqualToAnchor:_login_button.leadingAnchor constant:15.0],
+-        
+-        [_forgot_button.widthAnchor constraintEqualToAnchor:self.view.widthAnchor multiplier:0.45],
+-        [_forgot_button.heightAnchor constraintEqualToConstant:50.0],
+-        [_forgot_button.centerYAnchor constraintEqualToAnchor:_login_button.centerYAnchor],
+-        [_forgot_button.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:10.0],
+-        
+-        [_signup_button.widthAnchor constraintEqualToAnchor:self.view.widthAnchor constant:-20],
+-        [_signup_button.heightAnchor constraintEqualToConstant:50.0],
+-        [_signup_button.topAnchor constraintEqualToAnchor:_login_button.bottomAnchor constant:40.0],
+-        [_signup_button.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:10.0]
++        [scroll.topAnchor constraintEqualToAnchor:safe.topAnchor], end,
++        [scroll.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor],
++        [scroll.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor],
++        [content.widthAnchor constraintEqualToAnchor:frame.widthAnchor],
++        [form.centerXAnchor constraintEqualToAnchor:content.centerXAnchor],
++        [form.widthAnchor constraintLessThanOrEqualToConstant:400], width, center,
++        [form.topAnchor constraintGreaterThanOrEqualToAnchor:content.topAnchor constant:24],
++        [form.bottomAnchor constraintEqualToAnchor:content.bottomAnchor constant:-24],
++        [_login_view.heightAnchor constraintEqualToConstant:72],
++        [_password_view.heightAnchor constraintEqualToConstant:72],
++        [_login_button.heightAnchor constraintEqualToConstant:52],
++        [_forgot_button.heightAnchor constraintEqualToConstant:44],
++        [_signup_button.heightAnchor constraintEqualToConstant:44],
++        [_login_indicator.centerYAnchor constraintEqualToAnchor:_login_button.centerYAnchor],
++        [_login_indicator.leadingAnchor constraintEqualToAnchor:_login_button.leadingAnchor constant:20]
+     ]];
+ }
+@@ -141,10 +165,10 @@
+ -(void)setupLayout {
+     self.view.backgroundColor = [AppColorProvider backgroundColor];
+-    _login_field.textColor = [AppColorProvider textShyColor];
++    _login_field.textColor = UIColor.labelColor;
+     _login_field.backgroundColor = [AppColorProvider foregroundColor1];
+-    _password_field.textColor = [AppColorProvider textShyColor];
++    _password_field.textColor = UIColor.labelColor;
+     _password_field.backgroundColor = [AppColorProvider foregroundColor1];
+     _login_button.backgroundColor = [AppColorProvider primaryColor];
+-    [_login_button setTitleColor:[AppColorProvider textColor] forState:UIControlStateNormal];
++    [_login_button setTitleColor:UIColor.systemBackgroundColor forState:UIControlStateNormal];
+     [_forgot_button setTitleColor:[AppColorProvider primaryColor] forState:UIControlStateNormal];
+     [_signup_button setTitleColor:[AppColorProvider primaryColor] forState:UIControlStateNormal];
+@@ -211,4 +235,5 @@
+ 
+ -(BOOL)textFieldShouldReturn:(UITextField *)text_field {
++    if (text_field == _login_field) { [_password_field becomeFirstResponder]; return NO; }
+     [text_field resignFirstResponder];
+     return NO;
+diff --git a/src/Common/CategoryRail.swift b/src/Common/CategoryRail.swift
+new file mode 100644
+index 00000000..5da021c3
+--- /dev/null
++++ b/src/Common/CategoryRail.swift
+@@ -0,0 +1,85 @@
++import SwiftUI
++import UIKit
++
++private final class Categories: ObservableObject {
++    @Published var titles: [String] = []
++    @Published var selected = 0
++    var choose: (Int) -> Void = { _ in }
++}
++
++private struct CategoryRail: View {
++    @ObservedObject var model: Categories
++    @Environment(\.accessibilityReduceMotion) var reduceMotion
++    @Environment(\.accessibilityReduceTransparency) var reduceTransparency
++
++    @ViewBuilder private func surface(_ active: Bool) -> some View {
++        if active {
++            Capsule().fill(Color.primary)
++        } else if #available(iOS 26.0, *), !reduceTransparency {
++            Color.clear.glassEffect(.regular, in: Capsule())
++        } else {
++            Capsule().fill(Color(UIColor.secondarySystemBackground))
++        }
++    }
++
++    private func tab(_ i: Int) -> some View {
++        let active = model.selected == i
++        return Button(action: { model.choose(i) }) {
++            Text(verbatim: model.titles[i])
++                .font(.system(size: 15, weight: active ? .semibold : .medium))
++                .lineLimit(1).fixedSize()
++                .foregroundColor(active ? Color(UIColor.systemBackground) : .primary)
++                .padding(.horizontal, 16)
++                .frame(minWidth: 44, minHeight: 36)
++                .background(surface(active))
++                .frame(minHeight: 44)
++                .contentShape(Rectangle())
++        }
++        .buttonStyle(PlainButtonStyle())
++        .accessibilityAddTraits(active ? .isSelected : [])
++        .id(i)
++    }
++
++    var body: some View {
++        ScrollViewReader { reader in
++            ScrollView(.horizontal, showsIndicators: false) {
++                HStack(spacing: 8) {
++                    ForEach(model.titles.indices, id: \.self) { i in tab(i) }
++                }.padding(.horizontal, 16).frame(height: 52)
++            }
++            .onChange(of: model.selected) { index in
++                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
++                    reader.scrollTo(index, anchor: .center)
++                }
++            }
++        }
++    }
++}
++
++@objc(AXCategoryController)
++final class CategoryController: UIViewController {
++    private let model = Categories()
++
++    @objc(configure:selection:)
++    func configure(_ titles: [String], selection: @escaping (Int) -> Void) {
++        model.titles = titles
++        model.selected = 0
++        model.choose = selection
++    }
++
++    @objc(selectIndex:)
++    func selectIndex(_ index: Int) {
++        if model.titles.indices.contains(index) { model.selected = index }
++    }
++
++    override func viewDidLoad() {
++        super.viewDidLoad()
++        let host = UIHostingController(rootView: CategoryRail(model: model))
++        addChild(host)
++        host.view.backgroundColor = .clear
++        host.view.frame = view.bounds
++        host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
++        view.addSubview(host.view)
++        host.didMove(toParent: self)
++    }
++}
+diff --git a/src/Common/Releases/ReleaseTableViewCell.mm b/src/Common/Releases/ReleaseTableViewCell.mm
+index 34df9140..22de822b 100644
+--- a/src/Common/Releases/ReleaseTableViewCell.mm
++++ b/src/Common/Releases/ReleaseTableViewCell.mm
+@@ -55,5 +55,5 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
+ -(void)setup {
+     _image_view = [LoadableImageView new];
+-    _image_view.layer.cornerRadius = 8;
++    _image_view.layer.cornerRadius = 12;
+     _image_view.clipsToBounds = YES;
+     _image_view.contentMode = UIViewContentModeScaleAspectFill;
+@@ -62,10 +62,11 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
+     _title_label = [UILabel new];
+     _title_label.numberOfLines = 2;
+-    _title_label.font = [UIFont boldSystemFontOfSize:_title_label.font.pointSize];
++    _title_label.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
+     
+     _ep_count_label = [UILabel new];
+     
+     _description_label = [UILabel new];
+-    _description_label.numberOfLines = -1;
++    _description_label.numberOfLines = 3;
++    _description_label.font = [UIFont systemFontOfSize:14];
+     
+     _rating_label = [UILabel new];
+@@ -117,5 +118,5 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
+     _description_label.textColor = [AppColorProvider textSecondaryColor];
+     _ep_count_label.textColor = [AppColorProvider textSecondaryColor];
+-    _rating_label.textColor = [AppColorProvider textColor];
++    _rating_label.textColor = UIColor.whiteColor;
+     _rating_label.backgroundColor = [UIColor systemGrayColor];
+ }
+@@ -140,5 +141,6 @@ static const CGFloat RATING_BADGE_HEIGHT = 35;
+     rating = round(rating * 10) / 10;
+     _rating_label.text = [@(rating) stringValue];
+-    _rating_label.backgroundColor = [ReleaseTableViewCell getBadgeColor:rating];
++    _rating_label.hidden = rating <= 0;
++    _rating_label.backgroundColor = [UIColor colorWithWhite:0 alpha:0.76];
+ }
+ 
+diff --git a/src/Common/Releases/ReleasesCollectionViewController.mm b/src/Common/Releases/ReleasesCollectionViewController.mm
+index 27163fbf..e39247bf 100644
+--- a/src/Common/Releases/ReleasesCollectionViewController.mm
++++ b/src/Common/Releases/ReleasesCollectionViewController.mm
+@@ -52,17 +52,22 @@
+     _image_view = [LoadableImageView new];
+     _image_view.clipsToBounds = YES;
+-    _image_view.layer.cornerRadius = 8;
++    self.contentView.layoutMargins = UIEdgeInsetsZero;
++    _image_view.layer.cornerRadius = 16;
++    _image_view.layer.cornerCurve = kCACornerCurveContinuous;
+     _image_view.contentMode = UIViewContentModeScaleAspectFill;
+     
+     _title_label = [UILabel new];
+     _title_label.numberOfLines = 2;
++    _title_label.font = [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold];
+     
+     _episode_count_label = [UILabel new];
++    _episode_count_label.font = [UIFont systemFontOfSize:13];
+     
+     _rating_badge_label = [UILabel new];
+     _rating_badge_label.clipsToBounds = YES;
+     _rating_badge_label.textAlignment = NSTextAlignmentCenter;
+-    _rating_badge_label.layer.maskedCorners = kCALayerMinXMinYCorner | kCALayerMaxXMinYCorner | kCALayerMinXMaxYCorner;
+-    _rating_badge_label.layer.cornerRadius = 20;
++    _rating_badge_label.layer.cornerRadius = 12;
++    _rating_badge_label.font = [UIFont monospacedDigitSystemFontOfSize:13 weight:UIFontWeightSemibold];
++    _rating_badge_label.textColor = UIColor.whiteColor;
+     
+     _list_status_label = [UILabel new];
+@@ -88,14 +93,14 @@
+         [_rating_badge_label.topAnchor constraintGreaterThanOrEqualToAnchor:_image_view.topAnchor],
+         [_rating_badge_label.leadingAnchor constraintGreaterThanOrEqualToAnchor:_image_view.leadingAnchor],
+-        [_rating_badge_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor],
++        [_rating_badge_label.trailingAnchor constraintEqualToAnchor:_image_view.trailingAnchor constant:-8],
+         [_rating_badge_label.widthAnchor constraintEqualToConstant:40],
+-        [_rating_badge_label.heightAnchor constraintEqualToConstant:40],
+-        [_rating_badge_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor],
++        [_rating_badge_label.heightAnchor constraintEqualToConstant:24],
++        [_rating_badge_label.bottomAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:-8],
+         
+-        [_title_label.topAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:5],
++        [_title_label.topAnchor constraintEqualToAnchor:_image_view.bottomAnchor constant:8],
+         [_title_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
+         [_title_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
+         
+-        [_episode_count_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:5],
++        [_episode_count_label.topAnchor constraintEqualToAnchor:_title_label.bottomAnchor constant:4],
+         [_episode_count_label.leadingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.leadingAnchor],
+         [_episode_count_label.trailingAnchor constraintEqualToAnchor:self.contentView.layoutMarginsGuide.trailingAnchor],
+@@ -128,5 +133,6 @@
+ -(void)setRating:(double)rating {
+     _rating_badge_label.text = [@(round(rating * 10) / 10) stringValue];
+-    _rating_badge_label.backgroundColor = [ReleaseTableViewCell getBadgeColor:rating];
++    _rating_badge_label.hidden = rating <= 0;
++    _rating_badge_label.backgroundColor = [UIColor colorWithWhite:0 alpha:0.76];
+ }
+ -(void)setListStatus:(anixart::Profile::ListStatus)list_status {
+@@ -190,5 +196,7 @@
+     UICollectionViewFlowLayout* layout = [UICollectionViewFlowLayout new];
+     layout.scrollDirection = _axis;
+-    layout.sectionInset = UIEdgeInsetsMake(0, 10, 0, 10);
++    layout.sectionInset = UIEdgeInsetsMake(0, 16, 0, 16);
++    layout.minimumInteritemSpacing = 12;
++    layout.minimumLineSpacing = _axis == UICollectionViewScrollDirectionHorizontal ? 12 : 20;
+     
+     _collection_view = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:layout];
+@@ -314,9 +322,8 @@
+     }
+     
+-    // TODO: fix without strange constant
+-    CGFloat width_inset = collection_view_layout.sectionInset.left + collection_view_layout.sectionInset.right + 10;
+-    CGFloat item_insets = collection_view_layout.minimumLineSpacing * (_axis_item_count - 1);
+-    CGFloat item_width = (collection_view.bounds.size.width - width_inset - item_insets) / _axis_item_count;
+-    return CGSizeMake(item_width, item_width * (19. / 9));
++    CGFloat available = collection_view.bounds.size.width - 32;
++    NSInteger columns = _axis_item_count > 1 ? MAX(2, (NSInteger)((available + 12) / 176)) : 1;
++    CGFloat width = MAX(1, floor((available - 12 * (columns - 1)) / columns));
++    return CGSizeMake(width, floor(width * 1.48) + 64);
+ }
+ 
+diff --git a/src/Common/SegmentedPageViewController.mm b/src/Common/SegmentedPageViewController.mm
+index fcf7e220..d5a267f5 100644
+--- a/src/Common/SegmentedPageViewController.mm
++++ b/src/Common/SegmentedPageViewController.mm
+@@ -10,11 +10,11 @@
+ #import "AppColor.h"
+ 
+-@interface NoSwipeSegmentedControl : UISegmentedControl
+-
++@interface AXCategoryController : UIViewController
++-(void)configure:(NSArray<NSString*>*)titles selection:(void (^)(NSInteger))selection;
++-(void)selectIndex:(NSInteger)index;
+ @end
+ 
+ @interface SegmentedPageViewController () <UIPageViewControllerDataSource, UIPageViewControllerDelegate, UIGestureRecognizerDelegate>
+-@property(nonatomic, retain) UIScrollView* segments_scroll_view;
+-@property(nonatomic, retain) UISegmentedControl* segmented_control;
++@property(nonatomic, strong) AXCategoryController* rail;
+ @property(nonatomic, retain) UIPageViewController* page_view_controller;
+ @property(nonatomic, retain) UIGestureRecognizer* page_pan_gesture_recognizer;
+@@ -26,15 +26,5 @@
+ @end
+ 
+-@implementation NoSwipeSegmentedControl
+-
+--(BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer*)gesture_recognizer {
+-    if([gesture_recognizer isKindOfClass:UITapGestureRecognizer.class]) {
+-        return NO;
+-    } else {
+-        return YES;
+-    }
+-}
+ 
+-@end
+ 
+ @implementation SegmentedPageViewController
+@@ -42,5 +32,5 @@
+ -(void)viewDidAppear:(BOOL)animated {
+     [super viewDidAppear:animated];
+-    _segmented_control.userInteractionEnabled = YES;
++    _rail.view.userInteractionEnabled = YES;
+ }
+ 
+@@ -53,16 +43,10 @@
+ 
+ -(void)setup {
+-    _segments_scroll_view = [UIScrollView new];
+-    _segments_scroll_view.showsHorizontalScrollIndicator = NO;
+-    _segments_scroll_view.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+-    
+-    if (_segment_titles) {
+-        _segmented_control = [[NoSwipeSegmentedControl alloc] initWithItems:_segment_titles];
+-    } else {
+-        _segmented_control = [NoSwipeSegmentedControl new];
+-    }
+-    _segmented_control.selectedSegmentIndex = 0;
+-    [_segmented_control addTarget:self action:@selector(onPagesSegmentChanged:) forControlEvents:UIControlEventValueChanged];
+-    
++    _rail = [AXCategoryController new];
++    [self addChildViewController:_rail];
++    [self.view addSubview:_rail.view];
++    [_rail didMoveToParentViewController:self];
++    [self setSegmentTitles:_segment_titles ?: @[]];
++
+     _page_view_controller = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStyleScroll navigationOrientation:UIPageViewControllerNavigationOrientationHorizontal options:nil];
+     _page_view_controller.dataSource = self;
+@@ -73,24 +57,14 @@
+     [self addChildViewController:_page_view_controller];
+     
+-    [self.view addSubview:_segments_scroll_view];
+-    [_segments_scroll_view addSubview:_segmented_control];
+     [self.view addSubview:_page_view_controller.view];
+ 
+-    _segments_scroll_view.translatesAutoresizingMaskIntoConstraints = NO;
+-    _segmented_control.translatesAutoresizingMaskIntoConstraints = NO;
++    _rail.view.translatesAutoresizingMaskIntoConstraints = NO;
+     _page_view_controller.view.translatesAutoresizingMaskIntoConstraints = NO;
+     [NSLayoutConstraint activateConstraints:@[
+-        [_segments_scroll_view.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
+-        [_segments_scroll_view.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor],
+-        [_segments_scroll_view.widthAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.widthAnchor],
+-        [_segments_scroll_view.heightAnchor constraintEqualToConstant:40],
+-        
+-        [_segmented_control.topAnchor constraintEqualToAnchor:_segments_scroll_view.topAnchor],
+-        [_segmented_control.leadingAnchor constraintEqualToAnchor:_segments_scroll_view.leadingAnchor],
+-        [_segmented_control.trailingAnchor constraintEqualToAnchor:_segments_scroll_view.trailingAnchor],
+-        [_segmented_control.widthAnchor constraintGreaterThanOrEqualToAnchor:self.view.safeAreaLayoutGuide.widthAnchor],
+-        [_segmented_control.heightAnchor constraintEqualToAnchor:_segments_scroll_view.heightAnchor],
+-        
+-        [_page_view_controller.view.topAnchor constraintEqualToAnchor:_segments_scroll_view.bottomAnchor constant:8],
++        [_rail.view.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
++        [_rail.view.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor],
++        [_rail.view.trailingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.trailingAnchor],
++        [_rail.view.heightAnchor constraintEqualToConstant:52],
++        [_page_view_controller.view.topAnchor constraintEqualToAnchor:_rail.view.bottomAnchor constant:4],
+         [_page_view_controller.view.topAnchor constraintGreaterThanOrEqualToAnchor:self.view.topAnchor],
+         [_page_view_controller.view.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
+@@ -123,34 +97,18 @@
+ -(void)setSegmentTitles:(NSArray<NSString*>*)segment_titles {
+     _segment_titles = segment_titles;
+-    if (!_segmented_control) return;
+-    
+-    [_segmented_control removeAllSegments];
+-    NSInteger index = 0;
+-    for (NSString* title : segment_titles) {
+-        [_segmented_control insertSegmentWithTitle:title atIndex:index++ animated:NO];
+-    }
+-    [_segmented_control setSelectedSegmentIndex:0];
+-}
+-
+--(IBAction)onPagesSegmentChanged:(UISegmentedControl*)sender {
+-    [self goToPageAtIndex:_segmented_control.selectedSegmentIndex];
++    __weak SegmentedPageViewController *owner = self;
++    [_rail configure:segment_titles selection:^(NSInteger index) {
++        [owner goToPageAtIndex:index];
++    }];
++    [_rail selectIndex:_current_page_index];
+ }
+ 
+ -(void)willTransitionToPageAtIndex:(NSInteger)index {
+-    _segmented_control.userInteractionEnabled = NO;
++    _rail.view.userInteractionEnabled = NO;
+ }
+ 
+ -(void)didTransitionToPageAtIndex:(NSInteger)index completed:(BOOL)completed {
+-    _segmented_control.userInteractionEnabled = YES;
+-    if (_segmented_control.selectedSegmentIndex == index || !completed) {
+-        return;
+-    }
+-    _segmented_control.selectedSegmentIndex = index;
+-    
+-    CGFloat segment_width = _segmented_control.frame.size.width / _segmented_control.numberOfSegments;
+-    CGFloat scroll_view_width = _segments_scroll_view.frame.size.width;
+-    CGFloat to_scroll_x = MAX(segment_width * (index + 0.5) - scroll_view_width / 2, 0);
+-    CGFloat max_to_scroll_x = _segmented_control.frame.size.width - scroll_view_width;
+-    [_segments_scroll_view setContentOffset:CGPointMake(MIN(to_scroll_x, max_to_scroll_x), 0) animated:YES];
++    _rail.view.userInteractionEnabled = YES;
++    if (completed) [_rail selectIndex:index];
+ }
+ 
+@@ -186,8 +144,10 @@
+     UIPageViewControllerNavigationDirection direction = _current_page_index < index ? UIPageViewControllerNavigationDirectionForward : UIPageViewControllerNavigationDirectionReverse;
+     _current_page_index = index;
++    [_rail selectIndex:index];
++    _rail.view.userInteractionEnabled = NO;
+     
+     _page_view_controller.dataSource = nil;
+     _page_view_controller.dataSource = self;
+-    [_page_view_controller setViewControllers:@[_page_view_controllers[index]] direction:direction animated:YES completion:nil];
++    [_page_view_controller setViewControllers:@[_page_view_controllers[index]] direction:direction animated:!UIAccessibilityIsReduceMotionEnabled() completion:^(BOOL done) { self.rail.view.userInteractionEnabled = YES; }];
+ }
+ 
+@@ -200,7 +160,7 @@
+ -(void)onPageViewControllerPanGesture:(UIPanGestureRecognizer*)gesture_recognizer {
+     if (gesture_recognizer.state == UIGestureRecognizerStateBegan) {
+-        _segmented_control.userInteractionEnabled = NO;
+-    } else if (gesture_recognizer.state == UIGestureRecognizerStateEnded) {
+-        _segmented_control.userInteractionEnabled = YES;
++        _rail.view.userInteractionEnabled = NO;
++    } else if (gesture_recognizer.state != UIGestureRecognizerStateChanged) {
++        _rail.view.userInteractionEnabled = YES;
+     }
+ }
+diff --git a/src/Main/MainTabBarController.mm b/src/Main/MainTabBarController.mm
+index 390b6138..ea25a9bd 100644
+--- a/src/Main/MainTabBarController.mm
++++ b/src/Main/MainTabBarController.mm
+@@ -224,6 +224,6 @@
+     _bookmarks_nav_controller.tabBarItem.selectedImage = [UIImage systemImageNamed:@"bookmark.fill"];
+     _profile_nav_controller.tabBarItem.title = NSLocalizedString(@"app.main_tab_bar.profile_tab.title", "");
+-    _profile_nav_controller.tabBarItem.image = [UIImage systemImageNamed:@"person"];
+-    _profile_nav_controller.tabBarItem.selectedImage = [UIImage systemImageNamed:@"person.fill"];
++    _profile_nav_controller.tabBarItem.image = [UIImage systemImageNamed:@"person.crop.circle"];
++    _profile_nav_controller.tabBarItem.selectedImage = [UIImage systemImageNamed:@"person.crop.circle.fill"];
+ 
+     [self setViewControllers:@[
+@@ -239,5 +239,14 @@
+     self.tabBar.unselectedItemTintColor = [UIColor systemGrayColor];
+     self.tabBar.tintColor = [AppColorProvider primaryColor];
+-    self.tabBar.backgroundColor = [AppColorProvider backgroundColor];
++    self.view.tintColor = [AppColorProvider primaryColor];
++    if (@available(iOS 26.0, *)) {
++        self.tabBarMinimizeBehavior = UITabBarMinimizeBehaviorOnScrollDown;
++    } else {
++        UITabBarAppearance *bar = [UITabBarAppearance new];
++        [bar configureWithDefaultBackground];
++        bar.shadowColor = UIColor.clearColor;
++        self.tabBar.standardAppearance = bar;
++        if (@available(iOS 15.0, *)) self.tabBar.scrollEdgeAppearance = bar;
++    }
+ }
+ 
+diff --git a/src/Main/Search/SearchViewController.mm b/src/Main/Search/SearchViewController.mm
+index ed2af81c..0091d0ed 100644
+--- a/src/Main/Search/SearchViewController.mm
++++ b/src/Main/Search/SearchViewController.mm
+@@ -41,4 +41,7 @@
+     _search_bar = [UISearchBar new];
+     _search_bar.delegate = self;
++    _search_bar.searchBarStyle = UISearchBarStyleMinimal;
++    _search_bar.searchTextField.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
++    _search_bar.searchTextField.clearButtonMode = UITextFieldViewModeWhileEditing;
+     _search_bar.placeholder = _search_bar_placeholder;
+     _search_bar.text = _initial_search_bar_text;
+diff --git a/src/Misc/AppColor.mm b/src/Misc/AppColor.mm
+index f7b2e495..df46ddfd 100644
+--- a/src/Misc/AppColor.mm
++++ b/src/Misc/AppColor.mm
+@@ -11,8 +11,8 @@
+ @implementation AppDefaultDarkTheme
+ -(UIColor*)backgroundColor {
+-    return [UIColor systemBackgroundColor];
++    return [UIColor blackColor];
+ }
+ -(UIColor*)foregroundColor1 {
+-    return [UIColor secondarySystemBackgroundColor];
++    return [UIColor colorWithWhite:0.105 alpha:1];
+ }
+ -(UIColor*)foregroundColor2 {
+@@ -20,5 +20,5 @@
+ }
+ -(UIColor*)primaryColor {
+-    return [UIColor systemBlueColor];
++    return [UIColor colorWithRed:0.43 green:0.88 blue:0.78 alpha:1];
+ }
+ -(UIColor*)secondaryColor {
+@@ -41,5 +41,5 @@
+ }
+ -(UIColor*)textShyColor {
+-    return [UIColor grayColor];
++    return [UIColor secondaryLabelColor];
+ }
+ @end
+@@ -56,5 +56,5 @@
+ }
+ -(UIColor*)primaryColor {
+-    return [UIColor systemBlueColor];
++    return [UIColor colorWithRed:0 green:0.39 blue:0.34 alpha:1];
+ }
+ -(UIColor*)secondaryColor {
+@@ -77,5 +77,5 @@
+ }
+ -(UIColor*)textShyColor {
+-    return [UIColor grayColor];
++    return [UIColor secondaryLabelColor];
+ }
+ @end
+diff --git a/src/Misc/AppDataController.mm b/src/Misc/AppDataController.mm
+index b63664d8..9cc161c7 100644
+--- a/src/Misc/AppDataController.mm
++++ b/src/Misc/AppDataController.mm
+@@ -8,4 +8,5 @@
+ #import <Foundation/Foundation.h>
+ #import "AppDataController.h"
++#import <Security/Security.h>
+ #import "LibanixartApi.h"
+ 
+@@ -16,4 +17,5 @@
+ 
+ @interface AppDataController ()
++@property(atomic,copy) NSString *sessionToken;
+ @property(nonatomic, retain) AppSettingsDataController* settings_controller;
+ @end
+@@ -25,5 +27,5 @@
+         // -- appearance
+         app_settings::Appearance::theme: @(static_cast<int>(app_settings::Appearance::Theme::System)),
+-        app_settings::Appearance::main_display_style: @(static_cast<int>(app_settings::Appearance::DisplayStyle::Table)),
++        app_settings::Appearance::main_display_style: @(static_cast<int>(app_settings::Appearance::DisplayStyle::Cards)),
+         // -- playback
+         app_settings::Playback::default_player: @(static_cast<int>(app_settings::Playback::DefaultPlayer::Internal)),
+@@ -156,5 +158,4 @@
+     [_user_defaults registerDefaults:@{
+         @"search_history": @[],
+-        @"token": @"",
+         @"profile_id": @0,
+         @"settings": [AppSettingsDataController getDefaults]
+@@ -165,9 +166,29 @@
+ }
+ 
++-(NSDictionary*)sessionQuery {
++    return @{(__bridge id)kSecClass: (__bridge id)kSecClassGenericPassword,
++             (__bridge id)kSecAttrService: NSBundle.mainBundle.bundleIdentifier,
++             (__bridge id)kSecAttrAccount: @"current-session"};
++}
+ -(NSString*)getToken {
+-    return [_user_defaults stringForKey:@"token"];
++    NSString *memory = self.sessionToken;
++    if (memory) return memory;
++    if (![_user_defaults boolForKey:@"savedSession"]) return @"";
++    NSMutableDictionary *query = [[self sessionQuery] mutableCopy];
++    query[(__bridge id)kSecReturnData] = @YES;
++    CFTypeRef value = NULL;
++    if (SecItemCopyMatching((__bridge CFDictionaryRef)query, &value) != errSecSuccess) return @"";
++    return [[NSString alloc] initWithData:CFBridgingRelease(value) encoding:NSUTF8StringEncoding] ?: @"";
+ }
+ -(void)setToken:(NSString*)token {
+-    [_user_defaults setObject:token forKey:@"token"];
++    self.sessionToken = token ?: @"";
++    [_user_defaults setBool:NO forKey:@"savedSession"];
++    NSMutableDictionary *query = [[self sessionQuery] mutableCopy];
++    SecItemDelete((__bridge CFDictionaryRef)query);
++    if (!token.length) return;
++    query[(__bridge id)kSecValueData] = [token dataUsingEncoding:NSUTF8StringEncoding];
++    query[(__bridge id)kSecAttrAccessible] = (__bridge id)kSecAttrAccessibleWhenUnlockedThisDeviceOnly;
++    OSStatus status = SecItemAdd((__bridge CFDictionaryRef)query, NULL);
++    [_user_defaults setBool:status == errSecSuccess forKey:@"savedSession"];
+ }
+ -(anixart::ProfileID)getMyProfileID {
+diff --git a/src/Releases/ReleaseViewController.mm b/src/Releases/ReleaseViewController.mm
+index 3ad8d438..508de1de 100644
+--- a/src/Releases/ReleaseViewController.mm
++++ b/src/Releases/ReleaseViewController.mm
+@@ -334,5 +334,5 @@
+     
+     _title_label = [UILabel new];
+-    _title_label.font = [UIFont systemFontOfSize:36];
++    _title_label.font = [UIFont systemFontOfSize:28 weight:UIFontWeightSemibold];
+     _title_label.textAlignment = NSTextAlignmentCenter;
+     
+@@ -839,5 +839,6 @@
+     
+     _release_image_view = [LoadableImageView new];
+-    _release_image_view.layer.cornerRadius = 13.0;
++    _release_image_view.layer.cornerRadius = 20;
++    _release_image_view.layer.cornerCurve = kCACornerCurveContinuous;
+     _release_image_view.layer.masksToBounds = YES;
+     _release_image_view.contentMode = UIViewContentModeScaleAspectFill;
+@@ -871,5 +872,9 @@
+     _play_button = [UIButton new];
+     [_play_button setTitle:NSLocalizedString(@"app.release.play_button.title", "") forState:UIControlStateNormal];
+-    _play_button.layer.cornerRadius = 9.0;
++    _play_button.layer.cornerRadius = 25;
++    _play_button.titleLabel.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
++    [_play_button setImage:[UIImage systemImageNamed:@"play.fill"] forState:UIControlStateNormal];
++    _play_button.tintColor = UIColor.systemBackgroundColor;
++    _play_button.imageEdgeInsets = UIEdgeInsetsMake(0,-12,0,0);
+     [_play_button addTarget:self action:@selector(onPlayButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+ 
+@@ -1045,5 +1050,5 @@
+     [_bookmark_button setTitleColor:[AppColorProvider textColor] forState:UIControlStateNormal];
+     _play_button.backgroundColor = [AppColorProvider primaryColor];
+-    [_play_button setTitleColor:[AppColorProvider textColor] forState:UIControlStateNormal];
++    [_play_button setTitleColor:UIColor.systemBackgroundColor forState:UIControlStateNormal];
+     _note_label.textColor = [AppColorProvider textSecondaryColor];
+ }
