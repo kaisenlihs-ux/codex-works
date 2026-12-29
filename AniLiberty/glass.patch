@@ -1,0 +1,545 @@
+diff --git a/Anilibria/Classes/PresentationLayer/Common/Views/PromoView/PromoVIew.swift b/Anilibria/Classes/PresentationLayer/Common/Views/PromoView/PromoVIew.swift
+index 1f48bb6..74690ab 100644
+--- a/Anilibria/Classes/PresentationLayer/Common/Views/PromoView/PromoVIew.swift
++++ b/Anilibria/Classes/PresentationLayer/Common/Views/PromoView/PromoVIew.swift
+@@ -37,7 +37,7 @@ final class PromoView: LoadableView {
+         adView.borderColor = .Text.monoLight
+         adView.borderThickness = 1
+         adLabel.text = L10n.Common.ad
+-        contentView.smoothCorners(with: 8)
++        contentView.smoothCorners(with: 20)
+     }
+ 
+     func configure(with viewModel: PromoViewModel) {
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/ActionSheet/cells/ChoiceCell/ChoiceCell.swift b/Anilibria/Classes/PresentationLayer/Modules/ActionSheet/cells/ChoiceCell/ChoiceCell.swift
+index 65d0b30..83ce1de 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/ActionSheet/cells/ChoiceCell/ChoiceCell.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/ActionSheet/cells/ChoiceCell/ChoiceCell.swift
+@@ -12,7 +12,7 @@ public final class ChoiceCell: RippleViewCell {
+         cancellables.removeAll()
+         self.titleLabel.attributedText = item.title
+         self.iconView.isHidden = !item.isSelected
+-        self.rippleContainerView.smoothCorners(with: 4)
++        self.rippleContainerView.smoothCorners(with: 12)
+ 
+         item.$isSelected.sink(receiveValue: { [weak self] value in
+             self?.iconView.isHidden = !value
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift b/Anilibria/Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift
+index 2ec1ce5..c9e8a8d 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift
+@@ -29,7 +29,7 @@ final class CatalogViewController: BaseCollectionViewController {
+         self.setupNavbar()
+         self.addRefreshControl(scrollView: collectionView)
+         self.handler.didLoad()
+-        self.collectionView.contentInset.top = 10
++        self.collectionView.contentInset.top = 16
+     }
+ 
+     override func setupStrings() {
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.swift b/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.swift
+index 5b067b2..4f08595 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.swift
+@@ -13,10 +13,10 @@ public final class SeriesCell: RippleViewCell {
+ 
+     public override func awakeFromNib() {
+         super.awakeFromNib()
+-        titleLabel.font = .font(ofSize: 16, weight: .bold)
++        titleLabel.font = .font(ofSize: 17, weight: .semibold)
+         titleLabel.textColor = .Text.main
+-        containerView.smoothCorners(with: 4)
+-        containerView.backgroundColor = .Surfaces.content
++        imageView.smoothCorners(with: 12)
++        containerView.backgroundColor = .clear
+     }
+     
+     public override func prepareForReuse() {
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.xib b/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.xib
+index 4b28dba..8e7d484 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.xib
++++ b/Anilibria/Classes/PresentationLayer/Modules/Catalog/cells/SeriesCell.xib
+@@ -49,15 +49,15 @@
+                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                 <constraints>
+                                     <constraint firstAttribute="bottom" secondItem="rFX-nv-5rb" secondAttribute="bottom" id="9Yd-zX-Byx"/>
+-                                    <constraint firstItem="VaE-ZG-edn" firstAttribute="leading" secondItem="rFX-nv-5rb" secondAttribute="trailing" constant="10" id="Hwc-Zg-Fn2"/>
++                                    <constraint firstItem="VaE-ZG-edn" firstAttribute="leading" secondItem="rFX-nv-5rb" secondAttribute="trailing" constant="12" id="Hwc-Zg-Fn2"/>
+                                     <constraint firstItem="rFX-nv-5rb" firstAttribute="top" secondItem="t3z-jX-0vy" secondAttribute="top" id="I3i-pK-RjL"/>
+                                     <constraint firstAttribute="trailing" secondItem="tac-aH-iXt" secondAttribute="trailing" constant="16" id="NEf-dw-eIc"/>
+-                                    <constraint firstItem="VaE-ZG-edn" firstAttribute="top" secondItem="tac-aH-iXt" secondAttribute="bottom" constant="2" id="NlW-aS-v0h"/>
++                                    <constraint firstItem="VaE-ZG-edn" firstAttribute="top" secondItem="tac-aH-iXt" secondAttribute="bottom" constant="4" id="NlW-aS-v0h"/>
+                                     <constraint firstAttribute="trailing" secondItem="VaE-ZG-edn" secondAttribute="trailing" constant="16" id="ODh-yp-z6F"/>
+                                     <constraint firstItem="rFX-nv-5rb" firstAttribute="leading" secondItem="t3z-jX-0vy" secondAttribute="leading" id="Oah-UY-WoW"/>
+                                     <constraint firstItem="tac-aH-iXt" firstAttribute="top" secondItem="t3z-jX-0vy" secondAttribute="top" constant="8" id="QJk-B2-1qJ"/>
+-                                    <constraint firstItem="tac-aH-iXt" firstAttribute="leading" secondItem="rFX-nv-5rb" secondAttribute="trailing" constant="10" id="aSs-Np-Vz1"/>
+-                                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="VaE-ZG-edn" secondAttribute="bottom" constant="10" id="rh2-6d-Ayh"/>
++                                    <constraint firstItem="tac-aH-iXt" firstAttribute="leading" secondItem="rFX-nv-5rb" secondAttribute="trailing" constant="12" id="aSs-Np-Vz1"/>
++                                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="VaE-ZG-edn" secondAttribute="bottom" constant="12" id="rh2-6d-Ayh"/>
+                                 </constraints>
+                                 <userDefinedRuntimeAttributes>
+                                     <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Feed/MRFeedView.swift b/Anilibria/Classes/PresentationLayer/Modules/Feed/MRFeedView.swift
+index 5e84ea7..163d019 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Feed/MRFeedView.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Feed/MRFeedView.swift
+@@ -27,7 +27,7 @@ final class FeedViewController: BaseCollectionViewController {
+         self.setupNavbar()
+         self.addRefreshControl(scrollView: collectionView)
+         self.handler.didLoad()
+-        self.collectionView.contentInset.top = 10
++        self.collectionView.contentInset.top = 16
+         self.collectionView.contentInset.bottom = 16
+     }
+ 
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/ScheduleSeriesCell/ScheduleSeriesCell.swift b/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/ScheduleSeriesCell/ScheduleSeriesCell.swift
+index 08b9307..7a00063 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/ScheduleSeriesCell/ScheduleSeriesCell.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/ScheduleSeriesCell/ScheduleSeriesCell.swift
+@@ -7,6 +7,7 @@ final class ScheduleSeriesCell: RippleViewCell {
+ 
+     func configure(_ schedule: ScheduleItem) {
+ 
++        imageView.smoothCorners(with: 12)
+         self.imageView.setImage(
+             from: schedule.item.poster,
+             placeholder: ScheduleImagePlaceholder(title: schedule.item.name?.main ?? "")
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/SoonCell/SoonCell.swift b/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/SoonCell/SoonCell.swift
+index 5b5c788..d35ee98 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/SoonCell/SoonCell.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/SoonCell/SoonCell.swift
+@@ -10,7 +10,7 @@ final class SoonCell: RippleViewCell {
+     override func awakeFromNib() {
+         super.awakeFromNib()
+         titleLabel.text = L10n.Screen.Feed.schedule
+-        rippleContainerView?.smoothCorners(with: 8)
++        rippleContainerView?.smoothCorners(with: 16)
+         segmentControl.setTitleTextAttributes([
+             .foregroundColor: UIColor.Text.monoLight,
+         ], for: .selected)
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/TitleCell/TitleCell.swift b/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/TitleCell/TitleCell.swift
+index 667038d..2027df5 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/TitleCell/TitleCell.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Feed/cells/TitleCell/TitleCell.swift
+@@ -7,6 +7,9 @@ public final class TitleCell: UICollectionViewCell {
+     private var langSubscriber: AnyCancellable?
+ 
+     func configure(_ item: TitleItem) {
++        titleLabel.font = .systemFont(ofSize: 21, weight: .semibold)
++        titleLabel.textColor = .label
++        titleLabel.accessibilityTraits.insert(.header)
+         self.titleLabel.text = item.localizedTitle()
+         langSubscriber = Language.languageChanged.sink { [weak self] in
+             self?.titleLabel.text = item.localizedTitle()
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MRMainContainerView.swift b/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MRMainContainerView.swift
+index 5e03163..8e34509 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MRMainContainerView.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MRMainContainerView.swift
+@@ -5,7 +5,8 @@ import UIKit
+ final class MainContainerViewController: BaseViewController {
+     @IBOutlet var menuTabBar: MenuTabController!
+     @IBOutlet var pagerView: PagerView!
+-    @IBOutlet var shadowView: ShadowView!
++    @IBOutlet var shadowView: UIView!
++    private let glass = UIVisualEffectView(effect: nil)
+     @IBOutlet var tabBarContainer: UIView!
+ 
+     var handler: MainContainerEventHandler!
+@@ -15,14 +16,44 @@ final class MainContainerViewController: BaseViewController {
+ 
+     override func viewDidLoad() {
+         super.viewDidLoad()
+-        shadowView.shadowX = 10
+-        shadowView.shadowRadius = 10
+-        tabBarContainer.backgroundColor = .Surfaces.background
++        shadowView.backgroundColor = .clear
++        tabBarContainer.backgroundColor = .clear
++        glass.isUserInteractionEnabled = false
++        glass.translatesAutoresizingMaskIntoConstraints = false
++        glass.layer.cornerRadius = 28
++        glass.layer.cornerCurve = .continuous
++        glass.clipsToBounds = true
++        tabBarContainer.insertSubview(glass, belowSubview: menuTabBar)
++        NSLayoutConstraint.activate([
++            glass.leadingAnchor.constraint(equalTo: menuTabBar.leadingAnchor),
++            glass.trailingAnchor.constraint(equalTo: menuTabBar.trailingAnchor),
++            glass.topAnchor.constraint(equalTo: menuTabBar.topAnchor),
++            glass.bottomAnchor.constraint(equalTo: menuTabBar.bottomAnchor)
++        ])
++        updateMaterial()
++        NotificationCenter.default.addObserver(self, selector: #selector(updateMaterial),
++            name: UIAccessibility.reduceTransparencyStatusDidChangeNotification, object: nil)
+         setupPager()
+         handler.didLoad()
+         view.backgroundColor = .Surfaces.background
+     }
+ 
++    @objc private func updateMaterial() {
++        glass.contentView.backgroundColor = .clear
++        if UIAccessibility.isReduceTransparencyEnabled {
++            glass.effect = nil
++            glass.contentView.backgroundColor = .secondarySystemBackground
++            return
++        }
++        #if compiler(>=6.2) && !targetEnvironment(macCatalyst)
++        if #available(iOS 26.0, *) {
++            glass.effect = UIGlassEffect(style: .regular)
++            return
++        }
++        #endif
++        glass.effect = UIBlurEffect(style: .systemChromeMaterial)
++    }
++
+     func setupPager() {
+         self.pagerView.delegate = self
+         self.pagerView.isScrollEnabled = false
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MainContainerViewController.xib b/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MainContainerViewController.xib
+index a3a99e8..601b0a0 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MainContainerViewController.xib
++++ b/Anilibria/Classes/PresentationLayer/Modules/MainContainer/MainContainerViewController.xib
+@@ -30,7 +30,7 @@
+                         <outlet property="rootController" destination="-1" id="Pp1-Gj-x8L"/>
+                     </connections>
+                 </view>
+-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gi0-Ok-EvC" customClass="ShadowView" customModule="AniLiberty" customModuleProvider="target">
++                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gi0-Ok-EvC">
+                     <rect key="frame" x="0.0" y="784" width="414" height="112"/>
+                     <subviews>
+                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hlb-eq-Zu7">
+@@ -40,17 +40,17 @@
+                                     <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
+                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                     <constraints>
+-                                        <constraint firstAttribute="height" constant="44" id="U2b-Oa-t3K"/>
+-                                        <constraint firstAttribute="width" relation="lessThanOrEqual" constant="440" id="UeN-x0-L3D"/>
++                                        <constraint firstAttribute="height" constant="56" id="U2b-Oa-t3K"/>
++                                        <constraint firstAttribute="width" relation="lessThanOrEqual" constant="384" id="UeN-x0-L3D"/>
+                                     </constraints>
+                                 </stackView>
+                             </subviews>
+                             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                             <constraints>
+-                                <constraint firstItem="lbm-cD-8Dy" firstAttribute="top" secondItem="hlb-eq-Zu7" secondAttribute="top" id="Rte-Zj-iwO"/>
++                                <constraint firstItem="lbm-cD-8Dy" firstAttribute="top" secondItem="hlb-eq-Zu7" secondAttribute="top" constant="8" id="Rte-Zj-iwO"/>
+                                 <constraint firstItem="lbm-cD-8Dy" firstAttribute="centerX" secondItem="hlb-eq-Zu7" secondAttribute="centerX" id="eno-eW-SLk"/>
+-                                <constraint firstAttribute="trailing" secondItem="lbm-cD-8Dy" secondAttribute="trailing" priority="999" id="hla-Qr-8vg"/>
+-                                <constraint firstItem="lbm-cD-8Dy" firstAttribute="leading" secondItem="hlb-eq-Zu7" secondAttribute="leading" priority="999" id="uWx-US-xAH"/>
++                                <constraint firstAttribute="trailing" secondItem="lbm-cD-8Dy" secondAttribute="trailing" priority="999" constant="16" id="hla-Qr-8vg"/>
++                                <constraint firstItem="lbm-cD-8Dy" firstAttribute="leading" secondItem="hlb-eq-Zu7" secondAttribute="leading" priority="999" constant="16" id="uWx-US-xAH"/>
+                             </constraints>
+                         </view>
+                     </subviews>
+@@ -72,7 +72,7 @@
+                 <constraint firstItem="gi0-Ok-EvC" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="b5N-Zd-YUr"/>
+                 <constraint firstAttribute="bottom" secondItem="gi0-Ok-EvC" secondAttribute="bottom" id="g1k-VF-Qcu"/>
+                 <constraint firstItem="gi0-Ok-EvC" firstAttribute="top" secondItem="Hng-aB-oz2" secondAttribute="bottom" id="iRG-nT-oYn"/>
+-                <constraint firstItem="lbm-cD-8Dy" firstAttribute="bottom" secondItem="vUN-kp-3ea" secondAttribute="bottom" id="ivm-Rn-Xfy"/>
++                <constraint firstItem="lbm-cD-8Dy" firstAttribute="bottom" secondItem="vUN-kp-3ea" secondAttribute="bottom" constant="-8" id="ivm-Rn-Xfy"/>
+                 <constraint firstItem="Hng-aB-oz2" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="wAY-ao-deN"/>
+             </constraints>
+             <point key="canvasLocation" x="47.826086956521742" y="35.491071428571423"/>
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/MainContainer/views/MenuItemView.swift b/Anilibria/Classes/PresentationLayer/Modules/MainContainer/views/MenuItemView.swift
+index 450bbd2..ac95c7b 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/MainContainer/views/MenuItemView.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/MainContainer/views/MenuItemView.swift
+@@ -6,18 +6,54 @@ final class MenuItemView: LoadableView {
+ 
+     private var tapHandler: Action<MenuItemType>?
+ 
++    private let selection = UIView()
++
++    override func layoutSubviews() {
++        super.layoutSubviews()
++        selection.frame = bounds.insetBy(dx: 6, dy: 6)
++        selection.layer.cornerRadius = selection.bounds.height / 2
++    }
++
++    override func accessibilityActivate() -> Bool {
++        guard let type = type else { return false }
++        tapHandler?(type)
++        return true
++    }
++
+     public var isSelected: Bool = false {
+         didSet {
+-            self.iconView.tintColor = if isSelected {
+-                .Tint.active
+-            } else {
+-                .Tint.main
+-            }
++            iconView.tintColor = isSelected ? .Tint.active : .label
++            accessibilityTraits = isSelected ? [.button, .selected] : .button
++            selection.isHidden = !isSelected
+         }
+     }
+ 
+     func configure(_ item: MenuItem) {
+-        self.iconView.image = item.icon
++        selection.isUserInteractionEnabled = false
++        selection.backgroundColor = UIColor.Tint.active.withAlphaComponent(0.13)
++        insertSubview(selection, at: 0)
++        isAccessibilityElement = true
++        let russian = Locale.preferredLanguages.first?.hasPrefix("ru") == true
++        let symbol: String
++        switch item.type {
++        case .feed:
++            symbol = "house.fill"
++            accessibilityLabel = L10n.Screen.Feed.title
++        case .catalog:
++            symbol = "magnifyingglass"
++            accessibilityLabel = L10n.Screen.Catalog.title
++        case .news:
++            symbol = "play.rectangle"
++            accessibilityLabel = L10n.Screen.News.title
++        case .collections:
++            symbol = "bookmark"
++            accessibilityLabel = russian ? "Коллекции" : "Collections"
++        case .other:
++            symbol = "ellipsis"
++            accessibilityLabel = russian ? "Ещё" : "More"
++        }
++        iconView.image = UIImage(systemName: symbol) ?? item.icon
++        isSelected = false
+         self.type = item.type
+     }
+ 
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Search/cells/SearchResultCell.swift b/Anilibria/Classes/PresentationLayer/Modules/Search/cells/SearchResultCell.swift
+index 28d9ea2..2b9b612 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Search/cells/SearchResultCell.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Search/cells/SearchResultCell.swift
+@@ -7,6 +7,8 @@ public final class SearchResultCell: RippleViewCell {
+     @IBOutlet var titleLabel: UILabel!
+ 
+     func configure(_ item: SearchValue) {
++        imageView.smoothCorners(with: 10)
++        titleLabel.font = .systemFont(ofSize: 16, weight: .medium)
+         switch item {
+         case let .series(value):
+             self.configure(item: value)
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Series/MRSeriesView.swift b/Anilibria/Classes/PresentationLayer/Modules/Series/MRSeriesView.swift
+index 40bf017..3fb723f 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Series/MRSeriesView.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Series/MRSeriesView.swift
+@@ -70,7 +70,7 @@ final class SeriesViewController: BaseViewController {
+         super.viewDidLoad()
+         self.setupNavigationButtons()
+         addRefreshControl(scrollView: scrollView)
+-        seriesImageView.smoothCorners(with: 8)
++        seriesImageView.smoothCorners(with: 16)
+         updateEpisodesUI()
+ 
+         let action: Action<URL> = { [weak self] url in
+@@ -96,13 +96,13 @@ final class SeriesViewController: BaseViewController {
+         infoTextView.textColor = .Text.main
+         supportLabelContainer.cornerRadius = 6
+ 
+-        relatedShimmerView.smoothCorners(with: 8)
++        relatedShimmerView.smoothCorners(with: 16)
+         relatedShimmerView.backgroundColor = .Tint.shimmer
+         relatedShimmerView.shimmerColor = .Surfaces.base
+         relatedShimmerView.run()
+ 
+         contentShimmerViews.forEach {
+-            $0.smoothCorners(with: 8)
++            $0.smoothCorners(with: 16)
+             $0.backgroundColor = .Tint.shimmer
+             $0.shimmerColor = .Surfaces.base
+             $0.run()
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/Series/views/RelatedSeriesView.swift b/Anilibria/Classes/PresentationLayer/Modules/Series/views/RelatedSeriesView.swift
+index 8820ebe..7d805bb 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/Series/views/RelatedSeriesView.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/Series/views/RelatedSeriesView.swift
+@@ -18,7 +18,7 @@ public final class RelatedSeriesView: UIView {
+ 
+     public override func awakeFromNib() {
+         super.awakeFromNib()
+-        button.rippleContainerView?.smoothCorners(with: 8)
++        button.rippleContainerView?.smoothCorners(with: 12)
+     }
+ 
+     func setTap(handler: Action<Series>?) {
+diff --git a/Anilibria/Classes/PresentationLayer/Modules/UserCollections/cells/RemovableSeriesCell.swift b/Anilibria/Classes/PresentationLayer/Modules/UserCollections/cells/RemovableSeriesCell.swift
+index 837fd29..34c5c4a 100644
+--- a/Anilibria/Classes/PresentationLayer/Modules/UserCollections/cells/RemovableSeriesCell.swift
++++ b/Anilibria/Classes/PresentationLayer/Modules/UserCollections/cells/RemovableSeriesCell.swift
+@@ -17,7 +17,7 @@ public final class RemovableSeriesCell: DraggableRippleCell {
+     public override func awakeFromNib() {
+         super.awakeFromNib()
+         draggableView.swipeOffset = 100
+-        containerView.smoothCorners(with: 4)
++        containerView.smoothCorners(with: 16)
+         containerView.backgroundColor = .Surfaces.content
+     }
+ 
+diff --git a/Anilibria/Resources/Assets.xcassets/colors/surfaces/background.colorset/Contents.json b/Anilibria/Resources/Assets.xcassets/colors/surfaces/background.colorset/Contents.json
+index 43811de..f39a400 100644
+--- a/Anilibria/Resources/Assets.xcassets/colors/surfaces/background.colorset/Contents.json
++++ b/Anilibria/Resources/Assets.xcassets/colors/surfaces/background.colorset/Contents.json
+@@ -7,7 +7,7 @@
+           "alpha" : "1.000",
+           "blue" : "0xFF",
+           "green" : "0xFF",
+-          "red" : "0xFE"
++          "red" : "0xFF"
+         }
+       },
+       "idiom" : "universal"
+@@ -23,9 +23,9 @@
+         "color-space" : "srgb",
+         "components" : {
+           "alpha" : "1.000",
+-          "blue" : "0x12",
+-          "green" : "0x12",
+-          "red" : "0x12"
++          "blue" : "0x10",
++          "green" : "0x0E",
++          "red" : "0x0D"
+         }
+       },
+       "idiom" : "universal"
+diff --git a/Anilibria/Resources/Assets.xcassets/colors/surfaces/content.colorset/Contents.json b/Anilibria/Resources/Assets.xcassets/colors/surfaces/content.colorset/Contents.json
+index 83c5acd..72d90e8 100644
+--- a/Anilibria/Resources/Assets.xcassets/colors/surfaces/content.colorset/Contents.json
++++ b/Anilibria/Resources/Assets.xcassets/colors/surfaces/content.colorset/Contents.json
+@@ -5,9 +5,9 @@
+         "color-space" : "srgb",
+         "components" : {
+           "alpha" : "1.000",
+-          "blue" : "0xFF",
+-          "green" : "0xFF",
+-          "red" : "0xFE"
++          "blue" : "0xF6",
++          "green" : "0xF4",
++          "red" : "0xF3"
+         }
+       },
+       "idiom" : "universal"
+@@ -23,9 +23,9 @@
+         "color-space" : "srgb",
+         "components" : {
+           "alpha" : "1.000",
+-          "blue" : "0x21",
+-          "green" : "0x21",
+-          "red" : "0x21"
++          "blue" : "0x20",
++          "green" : "0x1C",
++          "red" : "0x1B"
+         }
+       },
+       "idiom" : "universal"
+diff --git a/Anilibria/Resources/Assets.xcassets/colors/text/secondary.colorset/Contents.json b/Anilibria/Resources/Assets.xcassets/colors/text/secondary.colorset/Contents.json
+index 4f74888..cb11369 100644
+--- a/Anilibria/Resources/Assets.xcassets/colors/text/secondary.colorset/Contents.json
++++ b/Anilibria/Resources/Assets.xcassets/colors/text/secondary.colorset/Contents.json
+@@ -5,9 +5,9 @@
+         "color-space" : "srgb",
+         "components" : {
+           "alpha" : "1.000",
+-          "blue" : "0x61",
+-          "green" : "0x61",
+-          "red" : "0x61"
++          "blue" : "0x65",
++          "green" : "0x5B",
++          "red" : "0x55"
+         }
+       },
+       "idiom" : "universal"
+@@ -23,9 +23,9 @@
+         "color-space" : "srgb",
+         "components" : {
+           "alpha" : "1.000",
+-          "blue" : "0xA9",
+-          "green" : "0xA9",
+-          "red" : "0xA9"
++          "blue" : "0xC0",
++          "green" : "0xB7",
++          "red" : "0xB2"
+         }
+       },
+       "idiom" : "universal"
+diff --git a/Anilibria/Resources/Assets.xcassets/colors/tint/active.colorset/Contents.json b/Anilibria/Resources/Assets.xcassets/colors/tint/active.colorset/Contents.json
+index c32e775..9cec629 100644
+--- a/Anilibria/Resources/Assets.xcassets/colors/tint/active.colorset/Contents.json
++++ b/Anilibria/Resources/Assets.xcassets/colors/tint/active.colorset/Contents.json
+@@ -1,28 +1,38 @@
+ {
+-  "colors" : [
++  "colors": [
+     {
+-      "color" : {
+-        "platform" : "ios",
+-        "reference" : "systemRedColor"
++      "color": {
++        "color-space": "srgb",
++        "components": {
++          "alpha": "1.000",
++          "red": "0x00",
++          "green": "0x6C",
++          "blue": "0x65"
++        }
+       },
+-      "idiom" : "universal"
++      "idiom": "universal"
+     },
+     {
+-      "appearances" : [
++      "appearances": [
+         {
+-          "appearance" : "luminosity",
+-          "value" : "dark"
++          "appearance": "luminosity",
++          "value": "dark"
+         }
+       ],
+-      "color" : {
+-        "platform" : "universal",
+-        "reference" : "systemRedColor"
++      "color": {
++        "color-space": "srgb",
++        "components": {
++          "alpha": "1.000",
++          "red": "0x64",
++          "green": "0xDF",
++          "blue": "0xCC"
++        }
+       },
+-      "idiom" : "universal"
++      "idiom": "universal"
+     }
+   ],
+-  "info" : {
+-    "author" : "xcode",
+-    "version" : 1
++  "info": {
++    "author": "xcode",
++    "version": 1
+   }
+ }
+diff --git a/Anilibria/Resources/Theme/AppTheme.swift b/Anilibria/Resources/Theme/AppTheme.swift
+index 7fc2952..662e491 100644
+--- a/Anilibria/Resources/Theme/AppTheme.swift
++++ b/Anilibria/Resources/Theme/AppTheme.swift
+@@ -22,8 +22,10 @@ public struct MainTheme: AppTheme {
+     func configureNavBar() {
+         let navbar = UINavigationBar.appearance()
+         navbar.tintColor = .Tint.main
++        if #available(iOS 26.0, *) { return }
+         let appearance = UINavigationBarAppearance()
+-        appearance.backgroundColor = .Surfaces.background
++        appearance.configureWithDefaultBackground()
++        appearance.backgroundEffect = UIBlurEffect(style: .systemMaterial)
+         appearance.titleTextAttributes = [
+             .foregroundColor: UIColor.Text.main,
+             .font: UIFont.font(ofSize: 17, weight: .medium)
+@@ -31,7 +33,10 @@ public struct MainTheme: AppTheme {
+         appearance.shadowColor = .clear
+ 
+         navbar.standardAppearance = appearance
+-        navbar.scrollEdgeAppearance = appearance
++        let edge = UINavigationBarAppearance()
++        edge.configureWithTransparentBackground()
++        edge.titleTextAttributes = appearance.titleTextAttributes
++        navbar.scrollEdgeAppearance = edge
+     }
+ 
+     func configureTextView() {
