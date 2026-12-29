@@ -1,0 +1,64 @@
+name: Anixart X iOS
+on:
+  push:
+    branches: [anixart-x/ios]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: AniSaturn/AniSaturn
+          ref: acc2b412331bed5a2dfd52bc6f86b80d96bfec96
+          path: upstream
+          persist-credentials: false
+      - name: Apply Anixart X changes
+        run: |
+          cd upstream
+          git apply ../AnixartX/client.patch
+          git add src lang res CMakeLists.txt
+          git archive --format=zip -o ../Sources.zip $(git write-tree) src res lang CMakeLists.txt LICENSE
+          xcodebuild -version
+          cmake --version
+      - name: Configure
+        working-directory: upstream
+        run: |
+          cmake -G Xcode -B build -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DVER_SHORT=0.1.0 -DVER_BUILD=$GITHUB_RUN_NUMBER -DBUNDLE_ID=app.kaisenlihs.anixartx
+      - name: Compile arm64 and package IPA
+        working-directory: upstream
+        run: |
+          set -o pipefail
+          xcodebuild -project build/AniSaturn.xcodeproj -scheme AniSaturn -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build_derived \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO IPHONEOS_DEPLOYMENT_TARGET=15.0 \
+            PRODUCT_BUNDLE_IDENTIFIER=app.kaisenlihs.anixartx DEAD_CODE_STRIPPING=YES \
+            2>&1 | tee ../build.log | grep -E 'error:|BUILD (SUCCEEDED|FAILED)|fatal error' || exit 1
+          app=$(find build/Release-iphoneos -name '*.app' -type d | head -1)
+          test -f "$app/AniSaturn"
+          mkdir Payload
+          ditto "$app" Payload/AnixartX.app
+          cp LICENSE Payload/AnixartX.app/AniSaturn-LICENSE.txt
+          plutil -lint Payload/AnixartX.app/Info.plist
+          file Payload/AnixartX.app/AniSaturn
+          zip -qry9 ../AnixartX.ipa Payload
+          du -h ../AnixartX.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnixartX-iOS
+          path: |
+            AnixartX.ipa
+            Sources.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: diagnostics
+          path: build.log
