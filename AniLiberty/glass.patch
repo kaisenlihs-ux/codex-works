@@ -47,10 +47,10 @@ index 65d0b30..83ce1de 100644
          item.$isSelected.sink(receiveValue: { [weak self] value in
              self?.iconView.isHidden = !value
 diff --git a/Anilibria/Classes/PresentationLayer/Modules/Catalog/CatalogViewController.xib b/Anilibria/Classes/PresentationLayer/Modules/Catalog/CatalogViewController.xib
-index 31c6d13..d5d1827 100644
+index 31c6d13..2f89a4e 100644
 --- a/Anilibria/Classes/PresentationLayer/Modules/Catalog/CatalogViewController.xib
 +++ b/Anilibria/Classes/PresentationLayer/Modules/Catalog/CatalogViewController.xib
-@@ -63,10 +63,10 @@
+@@ -63,7 +63,7 @@
              <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
              <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
              <constraints>
@@ -58,11 +58,7 @@ index 31c6d13..d5d1827 100644
 +                <constraint firstItem="iN0-l3-epB" firstAttribute="bottom" secondItem="A7Y-0a-5T4" secondAttribute="bottom" id="3vs-xS-KGM"/>
                  <constraint firstItem="6EA-Dt-VJs" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="Cvc-Y9-q59"/>
                  <constraint firstItem="6EA-Dt-VJs" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="ORQ-gZ-z0i"/>
--                <constraint firstItem="A7Y-0a-5T4" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="bXm-gL-E3V"/>
-+                <constraint firstItem="A7Y-0a-5T4" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="bXm-gL-E3V"/>
-                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="A7Y-0a-5T4" secondAttribute="trailing" id="hWg-dA-2Ef"/>
-                 <constraint firstItem="A7Y-0a-5T4" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="uek-OE-6rW"/>
-                 <constraint firstAttribute="trailing" secondItem="6EA-Dt-VJs" secondAttribute="trailing" id="yji-1E-YpG"/>
+                 <constraint firstItem="A7Y-0a-5T4" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="bXm-gL-E3V"/>
 diff --git a/Anilibria/Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift b/Anilibria/Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift
 index 2ec1ce5..f040bef 100644
 --- a/Anilibria/Classes/PresentationLayer/Modules/Catalog/MRCatalogView.swift
@@ -173,15 +169,11 @@ index 4b28dba..8e7d484 100644
                                  <userDefinedRuntimeAttributes>
                                      <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
 diff --git a/Anilibria/Classes/PresentationLayer/Modules/Feed/FeedViewController.xib b/Anilibria/Classes/PresentationLayer/Modules/Feed/FeedViewController.xib
-index 5e02267..3271e4f 100644
+index 5e02267..f20ec50 100644
 --- a/Anilibria/Classes/PresentationLayer/Modules/Feed/FeedViewController.xib
 +++ b/Anilibria/Classes/PresentationLayer/Modules/Feed/FeedViewController.xib
-@@ -65,10 +65,10 @@
-             <constraints>
-                 <constraint firstItem="shx-OZ-8Ha" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="3A7-ER-kVy"/>
-                 <constraint firstItem="jti-vB-QTd" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="Ojc-EW-SaJ"/>
--                <constraint firstItem="jti-vB-QTd" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="caz-fI-jvr"/>
-+                <constraint firstItem="jti-vB-QTd" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="caz-fI-jvr"/>
+@@ -68,7 +68,7 @@
+                 <constraint firstItem="jti-vB-QTd" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="caz-fI-jvr"/>
                  <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="jti-vB-QTd" secondAttribute="trailing" id="em3-0X-REW"/>
                  <constraint firstItem="shx-OZ-8Ha" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="fQG-Hn-8li"/>
 -                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="jti-vB-QTd" secondAttribute="bottom" id="ibd-xh-aNo"/>
@@ -636,20 +628,18 @@ index d8cc1b6..c9916d6 100644
  
      override func setupStrings() {
 diff --git a/Anilibria/Classes/PresentationLayer/Modules/News/NewsViewController.xib b/Anilibria/Classes/PresentationLayer/Modules/News/NewsViewController.xib
-index d3807c1..6d96e67 100644
+index d3807c1..75ad40e 100644
 --- a/Anilibria/Classes/PresentationLayer/Modules/News/NewsViewController.xib
 +++ b/Anilibria/Classes/PresentationLayer/Modules/News/NewsViewController.xib
-@@ -65,8 +65,8 @@
+@@ -65,7 +65,7 @@
                  <constraint firstItem="a54-gf-Bjo" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="124-ri-FWg"/>
                  <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="c5V-r7-8dQ" secondAttribute="trailing" id="HTl-yd-9hE"/>
                  <constraint firstItem="c5V-r7-8dQ" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="Kc8-sn-o8n"/>
 -                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="c5V-r7-8dQ" secondAttribute="bottom" id="OHR-be-Lb1"/>
--                <constraint firstItem="c5V-r7-8dQ" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="Wc9-zl-xWA"/>
 +                <constraint firstItem="iN0-l3-epB" firstAttribute="bottom" secondItem="c5V-r7-8dQ" secondAttribute="bottom" id="OHR-be-Lb1"/>
-+                <constraint firstItem="c5V-r7-8dQ" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="Wc9-zl-xWA"/>
+                 <constraint firstItem="c5V-r7-8dQ" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="Wc9-zl-xWA"/>
                  <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="a54-gf-Bjo" secondAttribute="trailing" id="erF-pZ-6ha"/>
                  <constraint firstItem="a54-gf-Bjo" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="o4e-X0-p2t"/>
-             </constraints>
 diff --git a/Anilibria/Classes/PresentationLayer/Modules/Search/cells/SearchResultCell.swift b/Anilibria/Classes/PresentationLayer/Modules/Search/cells/SearchResultCell.swift
 index 28d9ea2..2b9b612 100644
 --- a/Anilibria/Classes/PresentationLayer/Modules/Search/cells/SearchResultCell.swift
